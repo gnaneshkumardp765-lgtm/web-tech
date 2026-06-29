@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:lightblue;
+}
+
+nav{
+            height: 10vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color:whitesmoke;
+        }
+        .title{
+            font-size: 24px;
+            font-weight: bold;
+            color:black;
+        }
+        .menu a{
+            color:black;
+            text-decoration: none;
+            font-size: 18px;
+            margin-right: 80px;
+
+        }
+        .icon{
+    display:flex;
+    align-items:center;
+}
+
+.icon img{
+    border-radius:50%;
+}
+
+/* TITLE */
+.cartcontainer{
+    text-align:center;
+    margin:20px;
+}
+
+/* GRID */
+#cart-items{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+/* CARD */
+.cart-item{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    border:1px solid black;
+}
+
+.cart-item img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.cart-item button{
+    margin-top:10px;
+    padding:6px 10px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cart-item button:hover{
+    background:blue;
+}
+
+/* SUMMARY */
+.cart-summary{
+    margin:20px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    border:1px solid black;
+}
+
+#total-price{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.cart-summary button{
+    margin:10px;
+    padding:10px 20px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cart-summary button:hover{
+    background:blue;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="title">Food Cart</div>
+
+    <div class="menu">
+        <a href="./HOMEPAGE.HTML">Home</a>
+        <a href="./food.html">Food</a>
+        <a href="./cart.html">Cart</a>
+    </div>
+
+    <div class="icon">
+        <img id="profilePic" src="default.png" width="40" height="40">
+    </div>
+</nav>
+
+<section class="cartcontainer">
+    <h2>Your Cart Items</h2>
+</section>
+
+<section id="cart-items"></section>
+
+<section class="cart-summary">
+    <h2 id="total-price"></h2>
+
+    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="checkout()">Checkout</button>
+</section>
+
+<!-- LINK JS FILE -->
+<script src="cart.js"></script>
+
+</body>
+</html>
